@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IEEE BAUET Student Branch</title>
+
+<!-- FontAwesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --bg-dark:#0d0d0d;
+    --bg-gray:#1a1a1a;
+    --text-white:#ffffff;
+    --accent:#FF0000;
+    --glass:rgba(255,255,255,0.08);
+}
+
+/* Global */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:var(--bg-dark);
+    color:var(--text-white);
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    backdrop-filter: blur(10px);
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:bold;
+    color:var(--accent);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text-white);
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--accent);
+    transform:scale(1.1);
+}
+
+.hamburger{
+    display:none;
+    font-size:1.8rem;
+    cursor:pointer;
+}
+
+/* Hero Section */
+.hero{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+               url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+    background-size:cover;
+    background-position:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.hero span{
+    color:var(--accent);
+}
+
+.hero p{
+    max-width:700px;
+    margin-bottom:30px;
+    opacity:0.8;
+}
+
+.btn-group{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:12px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    color:var(--text-white);
+    border:2px solid var(--accent);
+    transition:0.3s;
+}
+
+.btn.primary{
+    background:var(--accent);
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px var(--accent);
+}
+
+/* Sections */
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2rem;
+    color:var(--accent);
+}
+
+/* About */
+.about{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.about p{
+    line-height:1.7;
+    opacity:0.85;
+}
+
+/* Contact */
+.contact form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact input,
+.contact textarea{
+    padding:12px;
+    border:none;
+    outline:none;
+    background:var(--bg-gray);
+    color:var(--text-white);
+    border-radius:8px;
+}
+
+.contact button{
+    padding:12px;
+    border:none;
+    background:var(--accent);
+    color:#fff;
+    cursor:pointer;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.contact button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 10px var(--accent);
+}
+
+/* Footer */
+footer{
+    background:var(--bg-gray);
+    text-align:center;
+    padding:30px 10px;
+}
+
+.social-icons{
+    margin-top:15px;
+}
+
+.social-icons a{
+    margin:0 10px;
+    color:var(--text-white);
+    font-size:1.3rem;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    color:var(--accent);
+    transform:scale(1.2);
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        background:var(--bg-gray);
+        flex-direction:column;
+        width:200px;
+        padding:20px;
+        transition:0.3s;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+
+    .hamburger{
+        display:block;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">IEEE BAUET SB</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger"><i class="fas fa-bars"></i></div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Welcome to <span>IEEE BAUET</span> Student Branch</h1>
+    <p>Empowering future engineers through innovation, research, leadership, and global collaboration.</p>
+    <div class="btn-group">
+        <a href="#about" class="btn primary">Explore</a>
+        <a href="#contact" class="btn">Join Us</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="about">
+        <div>
+            <p>
+                IEEE BAUET Student Branch is dedicated to fostering technical excellence and professional growth among students.
+                We organize workshops, seminars, competitions, and collaborative research initiatives.
+            </p>
+        </div>
+        <div>
+            <p>
+                Our mission is to connect students with global opportunities, enhance leadership skills,
+                and promote innovation in engineering and technology fields.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 IEEE BAUET Student Branch | All Rights Reserved</p>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// Hamburger Toggle
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Close menu when clicking link (mobile)
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// Contact form submit (demo)
+document.querySelector("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Thank you for contacting IEEE BAUET Student Branch!");
+});
+</script>
+
+</body>
+</html>
